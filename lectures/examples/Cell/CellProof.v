@@ -63,10 +63,11 @@ Module CellIA. Section CellIA.
   Lemma sim : CellA.init_cond ⊢ ISim.t open CellA CellI Ist.
   Proof using.
     cStartModSim.
-    - iPoseProof (state_init_tgt_acc _ _ CellI.v_cv with "TGT") as
+    - simpl.
+      iPoseProof (state_init_tgt_acc _ _ CellI.v_cv with "TGT") as
         (ov) "(%Hcv & CV & _)".
       { set_solver. }
-      simpl_map. subst ov. iExists 0%Z. iFrame.
+      subst. simpl_map. simpl. iExists 0%Z. iFrame.
     - iApply simF_set.
     - iApply simF_get.
   Qed.
