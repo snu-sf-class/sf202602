@@ -18,7 +18,7 @@ Module CellIA. Section CellIA.
   Lemma simF_set :
     ⊢ ISim.sim_fun open CellA CellI Ist (fid CellHdr.set).
   Proof using.
-    cStartFunSim. unfold CellI.set, CellA.set.
+    cStartFunSim. simpl. unfold CellI.set, CellA.set.
 
     (* Take (x:Z) & cell(x) *)
     cStepsS. cStepsT. destruct Any.downcast; cStepsS; des_ifs.
@@ -30,19 +30,20 @@ Module CellIA. Section CellIA.
     iDestruct "IST" as (v') "(CV & AUTH)".
 
     iPoseProof (cell_auth_get with "CELL AUTH") as "<-".
-    iMod (cell_auth_set with "CELL AUTH") as "(CELL & AUTH)".
+    iMod (cell_auth_set _ z with "CELL AUTH") as "(CELL & AUTH)".
 
-    cStepsT. cForcesS. iSplitL "CELL"; eauto.
+    cStepsT. cForcesS. iFrame. cStepsS.
 
     cStep.
-    iSplit; first done.
-    iExists _. iFrame.
+    iSplit; eauto.
+    unfold Ist.
+    iExists z. iFrame.
   (*SLOW*)Qed.
   
   Lemma simF_get :
     ⊢ ISim.sim_fun open CellA CellI Ist (fid CellHdr.get).
   Proof using.
-    cStartFunSim. unfold CellI.get, CellA.get.
+    cStartFunSim. simpl. unfold CellI.get, CellA.get.
 
     (* Take (x:Z) & cell(x) *)
     cStepsS. cStepsT. destruct Any.downcast; cStepsS; des_ifs.
@@ -54,7 +55,7 @@ Module CellIA. Section CellIA.
     cStepsT.
 
     (* Give cell(x) *)
-    cForcesS. iSplitL "CELL"; eauto.
+    cForcesS. iFrame. cStepsS.
     
     cStep. iSplit; first done.
     iExists _. iFrame.
@@ -67,7 +68,8 @@ Module CellIA. Section CellIA.
       iPoseProof (state_init_tgt_acc _ _ CellI.v_cv with "TGT") as
         (ov) "(%Hcv & CV & _)".
       { set_solver. }
-      subst. simpl_map. simpl. iExists 0%Z. iFrame.
+      subst. simpl_map. simpl.
+      iExists 0%Z. iFrame.
     - iApply simF_set.
     - iApply simF_get.
   Qed.

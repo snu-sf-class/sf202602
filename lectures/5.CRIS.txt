@@ -1,0 +1,20 @@
+5. CRIS
+
+- Implementations of Cell and Main
+- Specifications of Cell and Main
+- Verifications of Cell and Main
+
+* Model of CRIS with imaginary operations
+
+- Module-local data storage
+
+- Globally shared resource storage
+
+- choose and take
+
+- encoding of Assume and Guarantee
+
+- simulation relation : src itree -> tgt itree -> src state -> tgt state -> iProp
+
+
+
