@@ -30,6 +30,8 @@
     + Please claim until Nov. 27th via email.
     + Statistics: (Q1, Q2, Q3, mean) = (50, 65, 80, 63.7)
         * Also see the [histogram](exam/midterm/result.png)
+- Dec. 8:
+    + Details about the final exam have been announced in the [README](exam/final/README.md).
 
 ## Assignments (optional)
 
