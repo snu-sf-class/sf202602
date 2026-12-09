@@ -70,3 +70,17 @@ The libraries contain no admissions or new axioms. They were checked with
 coqtail-mcp and compiled, together with a separate client proof exercising
 allocation, list append, map insertion/replacement, and bulk deletion and
 replacement on empty and nonempty maps.
+
+## Supplied exam resource environment
+
+`ExamRes.v` supplies a shared `examG Σ` class with both resource libraries
+available for natural-number data. The backing `examΣ` is the finite
+composition of `mono_listΣ nat` and `ghost_mapΣ nat nat`.
+`subG_examG` derives the class from an inclusion of that resource collection,
+and `examΣ_supported` constructs the class for the concrete collection itself.
+The class contains resource inclusions, not assumed application-specific laws.
+
+An exercise can assume `examG Σ` without naming the resource library students
+should choose. Keep that supplied context fixed and require students to prove
+allocation and all application-specific resource laws; do not allow additional
+logical hypotheses. The environment is supplied code, not an exercise.
