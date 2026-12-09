@@ -10,7 +10,9 @@ Module StackIA. Section StackIA.
 
   Local Notation MA := (StackA.t R).
   Local Notation MI := (StackI.t ★ MemA.t ∅).
-  Definition Ist (_ : stateGS Σ) : iProp Σ := True%I.
+
+  Definition Ist (_ : stateGS Σ) : iProp Σ.
+  Admitted.
 
   Lemma simF_new :
     ⊢ ISim.sim_fun open MA MI Ist (fid StackHdr.new).

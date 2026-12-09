@@ -9,7 +9,9 @@ Module ClientIA. Section ClientIA.
 
   Local Notation MA := ClientA.t.
   Local Notation MI := (ClientI.t ★ StackA.t R).
-  Definition Ist (_ : stateGS Σ) : iProp Σ := True%I.
+
+  Definition Ist (_ : stateGS Σ) : iProp Σ.
+  Admitted.
 
   Lemma simF_main :
     ⊢ ISim.sim_fun open MA MI Ist (fid ClientHdr.main).
