@@ -1,0 +1,8 @@
+-arg -w -arg -notation-incompatible-prefix
+-arg -w -arg -ambiguous-paths
+-arg -require-import -arg ExtLib.Structures.Monad
+-Q ../../../../CRIS-examples/CRIS/itreeS ITreeS
+-Q ../../../../CRIS-examples/CRIS/theories CRIS
+-Q ../../../../CRIS-examples/CRIS/library CRIS
+-Q ../../../../CRIS-examples/sequential/imp_system CRIS.imp_system
+-Q . CRIS.exam_stack
