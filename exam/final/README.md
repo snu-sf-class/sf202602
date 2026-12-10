@@ -5,6 +5,8 @@
 - 범위:
     + 중간고사 이후범위 (itree, CRIS 등) 를 다룹니다.
     + 그렇지만 중간고사 때 주로 다룬 Rocq의 기본 개념과 원리는 이해하고 계셔야 합니다.
+    + itree 관련: 정의 (Ret/Tau/Vis), iter, bind, interp, translate, Fixpoint
+    + CRIS iProp 리소스 관련: ghost_map, mono_list
 - 형식: Rocq 코드를 직접 작성하여 온라인으로 제출
 - 인터넷 접속을 제한하는 [Safe exam browser(SEB)](https://safeexambrowser.org/news_en.html)를 사용할 예정입니다.
 - 시험 때 저희가 제공하는 환경 내에서 Rocq 컴파일을 돌려볼 수 있습니다.
@@ -19,3 +21,17 @@
     + 참고로, Linux 계열 운영체제에서는 SEB가 설치되지 않습니다.
 - 노트북 충전기
     + 시험장에 미리 오셔서 충전 가능 여부를 확인하시길 바랍니다.
+
+## Useful Materials
+
+- Unicode (∗, ●, ↪, 등등) 입력 방법: https://gitlab.mpi-sws.org/iris/iris/-/blob/master/docs/editor.md?ref_type=heads
+- iProp 다루는 tactic들: https://gitlab.mpi-sws.org/iris/iris/-/blob/master/docs/proof_mode.md?ref_type=heads
+    + 주로 `iIntros`, `iDestruct`, `iMod`, `iApply`, `iClear` 등이 많이 쓰입니다.
+    + 해당 내용은 시험때도 참고하실 수 있습니다.
+- CRIS 관련 tactic들: [CRIS_tactics.md](exam/final/CRIS_tactics.md)
+    + 해당 내용은 시험때도 참고하실 수 있습니다.
+- Memory module 관련:
+    + Spec: [MemA.v](CRIS-examples/sequential/imp_system/mem/MemA.v)
+    + Tactic: [CRIS_tactics.md](exam/final/CRIS_tactics.md)
+        * 구체적인 정의들은 [MemTactics.v](CRIS-examples/sequential/imp_system/mem/MemTactics.v)에 있습니다.
+    + 실제 시험때와 같거나 사소한 차이가 있을 수 있습니다.

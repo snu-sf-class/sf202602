@@ -32,6 +32,11 @@
         * Also see the [histogram](exam/midterm/result.png)
 - Dec. 8:
     + Details about the final exam have been announced in the [README](exam/final/README.md).
+- Dec. 10:
+    + Sample exam problems have been uploaded under the [sample](exam/final/sample) directory.
+    + The [README](exam/final/README.md) has been updated to include useful materials for studying.
+    + The client example for stack (e.g., [ClientI.v](exam/final/sample/stack/ClientI.v)) has been updated to include loops.
+      Check this update out to learn how the inductive proofs can be done in CRIS.
 
 ## Assignments (optional)
 
