@@ -28,10 +28,10 @@
 - iProp 다루는 tactic들: https://gitlab.mpi-sws.org/iris/iris/-/blob/master/docs/proof_mode.md?ref_type=heads
     + 주로 `iIntros`, `iDestruct`, `iMod`, `iApply`, `iClear` 등이 많이 쓰입니다.
     + 해당 내용은 시험때도 참고하실 수 있습니다.
-- CRIS 관련 tactic들: [CRIS_tactics.md](exam/final/CRIS_tactics.md)
+- CRIS 관련 tactic들: [CRIS_tactics.md](CRIS_tactics.md)
     + 해당 내용은 시험때도 참고하실 수 있습니다.
 - Memory module 관련:
-    + Spec: [MemA.v](CRIS-examples/sequential/imp_system/mem/MemA.v)
-    + Tactic: [CRIS_tactics.md](exam/final/CRIS_tactics.md)
-        * 구체적인 정의들은 [MemTactics.v](CRIS-examples/sequential/imp_system/mem/MemTactics.v)에 있습니다.
+    + Spec: [MemA.v](../../CRIS-examples/sequential/imp_system/mem/MemA.v)
+    + Tactic: [CRIS_tactics.md](CRIS_tactics.md)
+        * 구체적인 정의들은 [MemTactics.v](../../CRIS-examples/sequential/imp_system/mem/MemTactics.v)에 있습니다.
     + 실제 시험때와 같거나 사소한 차이가 있을 수 있습니다.
