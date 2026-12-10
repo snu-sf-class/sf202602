@@ -14,9 +14,14 @@ Module ClientIA. Section ClientIA.
   Lemma simF_main :
     ⊢ ISim.sim_fun open MA MI Ist (fid ClientHdr.main).
   Proof.
-    cStartFunSim. unfold ClientI.main, ClientA.main.
+    cStartFunSim.
     cStepsS. cStepsT.
-    destruct Any.downcast as [[]|]; cStepsT; cStepsS; try done.
+    destruct Any.downcast as [n|]; cStepsT; cStepsS; try done.
+    iStopProof.
+    induction n as [|n IH]; iIntros "IST".
+    { cbn [ClientI.main ClientA.main]. cStepsS. cStepsT.
+      cStep. iSplit; done. }
+    cbn [ClientI.main ClientA.main]. cStepsS. cStepsT.
 
     (* Inline new and receive ownership of the empty stack. *)
     cInlineT. unfold StackA.new. cStepsT.
@@ -40,7 +45,7 @@ Module ClientIA. Section ClientIA.
 
     (* The popped value is exactly the input, so the outputs match. *)
     cStep. cStepsS. cStepsT.
-    cStep. iSplit; done.
+    iApply IH. iExact "IST".
   Qed.
 
   Lemma sim : ClientA.init_cond ⊢ ISim.t open MA MI Ist.

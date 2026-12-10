@@ -51,9 +51,12 @@ Both files also specialize the contextual refinement theorem to the concrete
 resource instance; these `ctxr_linked` specializations depend on completing
 the list-resource exercise.
 
-The supplied client allocates a stack, reads an integer through `input`,
-pushes and pops it, and emits the popped value through `output`. Its
-specification just reads and emits that number. Both abstract modules have
+The supplied client takes a natural number `n` and repeats the following
+`n` times: allocate a stack, read an integer through `input`, push and pop it,
+and emit the popped value through `output`. Its specification reads and emits
+an integer `n` times directly. Both `main` functions are structural fixpoints
+over `n`, with no calls or I/O at zero. The client simulation uses induction
+on `n`. Both abstract modules have
 initial condition `emp`. All sample function declarations use `None` for
 the function specification; no function-specification development is required.
 The stack proof uses the existing memory abstraction and `MemTactics` from

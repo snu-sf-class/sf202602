@@ -30,7 +30,7 @@ Module StackIA. Section StackIA.
   Admitted.
 
   Theorem ctxr : StackA.init_cond ⊢ ctx_refines MI MA.
-  Admitted.
+  Proof. iIntros "INIT". iApply main_adequacy. by iApply sim. Qed.
 End StackIA.
 
 Section Concrete.

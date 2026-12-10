@@ -30,20 +30,20 @@ Module StackIA. Section StackIA.
   Lemma simF_push :
     ⊢ ISim.sim_fun open MA MI Ist (fid StackHdr.push).
   Proof.
-    cStartFunSim. unfold StackI.push, StackA.push.
+    cStartFunSim. simpl.
     cStepsS. cStepsT.
     destruct Any.downcast as [[head v]|]; cStepsT; cStepsS; try done.
     rename _q into st. destruct head as [hb ho].
     iEval (rewrite stack_unfold) in "ASM".
     iDestruct "ASM" as (p) "[HEAD NODES]".
     mLoad.
-    mAllocT as (b) "NODE".
+    mAllocT as (b) "NODE". simpl.
     iDestruct "NODE" as "[VALUE [NEXT _]]".
     mStore. mStore. mStore.
     cForceS. iSplitL "HEAD VALUE NEXT NODES".
     { rewrite stack_unfold. iExists (Vptr (b, 0%Z)). iFrame "HEAD".
       iApply nodes_cons. iFrame "NODES".
-      rewrite /mem_points_to /= Z.add_0_r. iFrame.
+      replace (0+1)%Z with 1%Z by nia. simpl. iFrame.
     }
     cStep. iSplit; done.
   Qed.

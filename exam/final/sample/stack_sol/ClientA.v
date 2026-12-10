@@ -6,9 +6,14 @@ Module ClientA. Section ClientA.
 
   Definition scopes : list string := [].
 
-  Definition main (_ : ()) : itree crisE () :=
-    v <- trigger (@IO () Z "input" tt);;
-    trigger (@IO Z () "output" v).
+  Fixpoint main (n : nat) : itree crisE () :=
+    match n with
+    | 0 => Ret ()
+    | S n' =>
+        v <- trigger (@IO () Z "input" tt);;
+        trigger (@IO Z () "output" v);;;
+        main n'
+    end.
 
   Definition fnsems : fnsemmap :=
     {[fid ClientHdr.main # (msk_scp scopes msk_true,

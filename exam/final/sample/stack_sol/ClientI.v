@@ -6,14 +6,20 @@ Module ClientI. Section ClientI.
 
   Definition scopes : list string := [].
 
-  Definition main (_ : ()) : itree crisE () :=
-    l <- ccallU StackHdr.new tt;;
-    v <- trigger (@IO () Z "input" tt);;
-    ccallU StackHdr.push (l, v);;;
-    r <- ccallU StackHdr.pop l;;
-    match r with
-    | Some w => trigger (@IO Z () "output" w)
-    | None => triggerUB
+  Fixpoint main (n : nat) : itree crisE () :=
+    match n with
+    | 0 => Ret ()
+    | S n' =>
+      l <- ccallU StackHdr.new tt;;
+      v <- trigger (@IO () Z "input" tt);;
+      ccallU StackHdr.push (l, v);;;
+      r <- ccallU StackHdr.pop l;;
+      match r with
+      | Some w =>
+          trigger (@IO Z () "output" w) ;;;
+          main n'
+      | None => triggerUB
+      end
     end.
 
   Definition fnsems : fnsemmap :=
