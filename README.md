@@ -37,6 +37,11 @@
     + The [README](exam/final/README.md) has been updated to include useful materials for studying.
     + The client example for stack (e.g., [ClientI.v](exam/final/sample/stack/ClientI.v)) has been updated to include loops.
       Check this update out to learn how the inductive proofs can be done in CRIS.
+- Dec. 18:
+    + Final scores are released on etl website.
+    + Please claim until Dec. 21th via email.
+    + Statistics: (Q1, Q2, Q3, mean) = (10, 20, 20, 22.8)
+        * Also see the [histogram](exam/final/result.png)
 
 ## Assignments (optional)
 
