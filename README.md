@@ -42,6 +42,9 @@
     + Please claim until Dec. 21th via email.
     + Statistics: (Q1, Q2, Q3, mean) = (10, 20, 20, 22.8)
         * Also see the [histogram](exam/final/result.png)
+- Dec. 30:
+    + Final grades are released. See [final scores](exam/final_grades.pdf)
+    + Please claim until Dec. 30th via email.
 
 ## Assignments (optional)
 
